@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나는 누구인가 — 1,944가지 성격 유형 진단</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root {
+  --ink: #1a1a2e;
+  --ink2: #2d2d4e;
+  --muted: #6b6b8a;
+  --border: #e4e4f0;
+  --bg: #f8f8fc;
+  --white: #ffffff;
+  --b: #5b6ef5;
+  --s: #34c98a;
+  --e: #f5a623;
+  --a: #f55b7a;
+  --b-light: #eef0ff;
+  --s-light: #edfaf4;
+  --e-light: #fff8ec;
+  --a-light: #fff0f3;
+  --grad: linear-gradient(135deg, #5b6ef5 0%, #a855f7 50%, #f55b7a 100%);
+  --shadow: 0 4px 24px rgba(91,110,245,0.10);
+  --shadow-lg: 0 12px 48px rgba(91,110,245,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCREEN MANAGER ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ═══════════════════════════════
+   LANDING
+═══════════════════════════════ */
+#screen-landing {
+  min-height: 100vh;
+  background: var(--ink);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+}
+#screen-landing.active { display: flex; }
+
+.landing-orbs {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.25;
+  animation: drift 8s ease-in-out infinite;
+}
+.orb1 { width: 500px; height: 500px; background: #5b6ef5; top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: #a855f7; bottom: -100px; right: -100px; animation-delay: -4s; }
+.orb3 { width: 300px; height: 300px; background: #f55b7a; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -2s; }
+
+@keyframes drift {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-20px) scale(1.05); }
+  66% { transform: translate(-20px,30px) scale(0.95); }
+}
+
+.landing-content { position: relative; z-index: 1; max-width: 680px; }
+
+.landing-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: #a8b4ff;
+  border: 1px solid rgba(168,180,255,0.3);
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+}
+
+.landing-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1.08;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+.landing-title em {
+  font-style: italic;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,0.55);
+  line-height: 1.7; margin-bottom: 40px; font-weight: 300;
+}
+
+.landing-stats {
+  display: flex; gap: 32px; justify-content: center;
+  margin-bottom: 48px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-size: 2rem; font-weight: 900; color: #ffffff;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem; color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px;
+}
+
+.btn-start {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--grad); color: #fff;
+  font-size: 1rem; font-weight: 700;
+  padding: 18px 40px; border-radius: 100px;
+  border: none; cursor: pointer;
+  box-shadow: 0 8px 32px rgba(91,110,245,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(91,110,245,0.5); }
+.btn-start svg { width: 20px; height: 20px; }
+
+.landing-axes {
+  display: flex; gap: 12px; justify-content: center;
+  margin-top: 48px; flex-wrap: wrap;
+}
+.axis-pill {
+  padding: 6px 14px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05);
+}
+
+/* ═══════════════════════════════
+   QUIZ
+═══════════════════════════════ */
+#screen-quiz {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.quiz-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.04);
+}
+.quiz-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem; color: var(--ink);
+}
+.quiz-logo span {
+  background: var(--grad); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.progress-wrap { flex: 1; max-width: 300px; margin: 0 20px; }
+.progress-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 5px; text-align: right; }
+.progress-bar-bg { height: 5px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.progress-bar-fill {
+  height: 100%; background: var(--grad); border-radius: 100px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.quiz-body { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.part-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+}
+.part-badge {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.part-info h2 { font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+.part-info p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+.section-title {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin: 24px 0 12px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.question-card:hover { border-color: #b8c0ff; box-shadow: var(--shadow); }
+.question-card.answered { border-color: var(--b); background: var(--b-light); }
+
+.q-top { display: flex; align-items: flex-start; gap: 14px; }
+.q-num {
+  min-width: 28px; height: 28px; border-radius: 8px;
+  background: var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+  transition: background 0.2s, color 0.2s;
+}
+.question-card.answered .q-num { background: var(--b); color: white; }
+.q-text { font-size: 0.92rem; line-height: 1.55; color: var(--ink); font-weight: 400; }
+
+.score-row {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding-left: 42px;
+}
+.score-labels {
+  display: flex; justify-content: space-between;
+  font-size: 0.65rem; color: var(--muted);
+  padding: 0 42px 6px;
+}
+
+.score-btn {
+  flex: 1; height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px; background: var(--white);
+  font-size: 0.85rem; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.score-btn:hover { border-color: var(--b); color: var(--b); background: var(--b-light); }
+.score-btn.selected { background: var(--b); border-color: var(--b); color: white; transform: scale(1.05); }
+
+/* VIA 테이블 */
+.via-table { width: 100%; border-collapse: collapse; }
+.via-table th {
+  text-align: left; font-size: 0.72rem; font-weight: 700;
+  color: var(--muted); padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.via-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.via-table tr:hover td { background: var(--b-light); }
+.via-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+.via-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.via-scores { display: flex; gap: 4px; }
+.via-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: var(--white);
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+}
+.via-btn:hover { border-color: var(--s); color: var(--s); }
+.via-btn.selected { background: var(--s); border-color: var(--s); color: white; }
+
+/* Attachment */
+.attach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.attach-card {
+  border: 2px solid var(--border); border-radius: 16px;
+  padding: 18px; cursor: pointer; transition: all 0.2s;
+  text-align: center;
+}
+.attach-card:hover { border-color: var(--a); background: var(--a-light); }
+.attach-card.selected { border-color: var(--a); background: var(--a-light); }
+.attach-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.attach-name { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.attach-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+
+/* Enneagram grid */
+.ennea-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ennea-card {
+  border: 2px solid var(--border); border-radius: 14px;
+  padding: 14px; cursor: pointer; transition: all 0.2s;
+}
+.ennea-card:hover { border-color: var(--e); background: var(--e-light); }
+.ennea-card.selected { border-color: var(--e); background: var(--e-light); }
+.ennea-num { font-size: 1.2rem; font-weight: 900; color: var(--e); margin-bottom: 4px; }
+.ennea-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.ennea-mot { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+.ennea-score { display: flex; gap: 3px; margin-top: 8px; }
+.ennea-btn {
+  flex: 1; height: 28px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--white);
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: all 0.12s;
+}
+.ennea-btn:hover { border-color: var(--e); color: var(--e); }
+.ennea-btn.selected { background: var(--e); border-color: var(--e); color: white; }
+
+.quiz-nav {
+  display: flex; gap: 12px; justify-content: flex-end;
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.btn-nav {
+  padding: 13px 28px; border-radius: 100px;
+  font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; border: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-prev { background: var(--white); color: var(--muted); border: 1.5px solid var(--border); }
+.btn-prev:hover { border-color: var(--b); color: var(--b); }
+.btn-next { background: var(--grad); color: white; box-shadow: 0 4px 16px rgba(91,110,245,0.3); }
+.btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(91,110,245,0.4); }
+.btn-next:disabled { opacity: 0.4; transform: none; cursor: not-allowed; }
+
+/* ═══════════════════════════════
+   CALCULATING
+═══════════════════════════════ */
+#screen-calculating {
+  min-height: 100vh;
+  background: var(--ink);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 24px;
+}
+#screen-calculating.active { display: flex; }
+
+.calc-ring {
+  width: 80px; height: 80px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #5b6ef5;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.calc-text { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; }
+.calc-code { color: #a8b4ff; font-size: 0.82rem; font-family: monospace; margin-top: 4px; }
+
+/* ═══════════════════════════════
+   RESULT
+═══════════════════════════════ */
+#screen-result { min-height: 100vh; background: var(--bg); }
+
+.result-hero {
+  background: var(--ink);
+  padding: 48px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result-hero-orbs { position: absolute; inset: 0; pointer-events: none; }
+.result-hero-orbs .orb { opacity: 0.15; }
+
+.result-hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+.result-eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 12px;
+}
+.result-index {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  color: #a8b4ff; background: rgba(91,110,245,0.2);
+  padding: 4px 12px; border-radius: 100px; margin-bottom: 16px;
+  font-family: monospace; letter-spacing: 0.05em;
+}
+.result-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: white; line-height: 1.15; margin-bottom: 8px;
+}
+.result-code-badge {
+  display: inline-block; font-family: monospace;
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px 16px; border-radius: 8px; margin-bottom: 24px; letter-spacing: 0.05em;
+}
+
+.result-axis-tags {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+}
+.r-tag {
+  padding: 6px 14px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 700;
+  border: 1px solid;
+}
+.r-tag-b { color: #a8b4ff; border-color: rgba(168,180,255,0.3); background: rgba(91,110,245,0.15); }
+.r-tag-s { color: #86efac; border-color: rgba(134,239,172,0.3); background: rgba(52,201,138,0.15); }
+.r-tag-e { color: #fcd34d; border-color: rgba(252,211,77,0.3); background: rgba(245,166,35,0.15); }
+.r-tag-a { color: #fca5a5; border-color: rgba(252,165,165,0.3); background: rgba(245,91,122,0.15); }
+
+.result-body { max-width: 800px; margin: 0 auto; padding: 36px 24px 60px; }
+
+/* 레이더 차트 */
+.result-grid-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-bottom: 20px;
+}
+@media(max-width: 600px) { .result-grid-top { grid-template-columns: 1fr; } }
+
+.result-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 24px;
+  box-shadow: var(--shadow);
+}
+.card-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+
+canvas#radarCanvas { display: block; margin: 0 auto; }
+
+/* 4축 상세 */
+.axis-section {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.axis-section-header {
+  padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+}
+.axis-dot { width: 10px; height: 10px; border-radius: 50%; }
+.axis-section-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.axis-section-sub { font-size: 0.72rem; color: var(--muted); margin-left: auto; }
+.axis-section-body { padding: 0 20px 18px; }
+.axis-section-desc { font-size: 0.9rem; line-height: 1.65; color: var(--ink2); }
+
+/* 섹션 카드들 */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media(max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+
+.info-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+}
+.info-card-title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+.job-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.job-tag {
+  padding: 5px 11px; border-radius: 8px;
+  background: var(--s-light); color: #1a7a52;
+  font-size: 0.75rem; font-weight: 600; border: 1px solid #c6f6d5;
+}
+
+.relation-row { margin-bottom: 12px; }
+.relation-type {
+  font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+}
+.relation-desc { font-size: 0.85rem; color: var(--ink2); line-height: 1.5; }
+
+.stress-text { font-size: 0.88rem; line-height: 1.6; color: var(--ink2); }
+.growth-list { list-style: none; }
+.growth-list li {
+  font-size: 0.85rem; color: var(--ink2); line-height: 1.5;
+  padding: 6px 0; border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.growth-list li:last-child { border-bottom: none; }
+.growth-bullet { color: var(--s); font-weight: 900; margin-top: 1px; }
+
+.compat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.compat-chip {
+  padding: 5px 12px; border-radius: 8px;
+  font-family: monospace; font-size: 0.8rem; font-weight: 700;
+  background: var(--a-light); color: #c53030; border: 1px solid #fed7e2;
+  cursor: pointer; transition: all 0.15s;
+}
+.compat-chip:hover { background: var(--a); color: white; }
+
+.famous-list { list-style: none; }
+.famous-list li {
+  font-size: 0.85rem; color: var(--ink2);
+  padding: 5px 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.famous-list li:last-child { border-bottom: none; }
+.famous-star { color: #f5a623; }
+
+/* 재시작 버튼 */
+.result-actions {
+  display: flex; gap: 12px; justify-content: center;
+  margin-top: 36px; flex-wrap: wrap;
+}
+.btn-restart {
+  padding: 14px 32px; border-radius: 100px;
+  font-size: 0.92rem; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; border: none;
+}
+.btn-restart-outline {
+  background: var(--white); color: var(--ink);
+  border: 2px solid var(--border);
+}
+.btn-restart-outline:hover { border-color: var(--b); color: var(--b); }
+.btn-restart-fill {
+  background: var(--grad); color: white;
+  box-shadow: 0 4px 16px rgba(91,110,245,0.3);
+}
+.btn-restart-fill:hover { transform: translateY(-2px); }
+
+/* ── MISC ── */
+.hidden { display: none !important; }
+
+/* ══════════════════════════════
+   궁합 유형 팝업 모달
+══════════════════════════════ */
+.compat-chip::after {
+  content: ' ↗';
+  font-size: 0.68rem;
+  opacity: 0.6;
+}
+
+.type-modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(10, 10, 30, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.type-modal-overlay.open { display: flex; }
+
+@keyframes slideUp {
+  from { transform: translateY(28px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.type-modal {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(91,110,245,0.28);
+  animation: slideUp 0.28s cubic-bezier(.34,1.4,.64,1);
+}
+
+.type-modal-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4e 100%);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 24px 20px;
+  position: relative;
+}
+.type-modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: none;
+  color: rgba(255,255,255,0.6); font-size: 1.1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.type-modal-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+.type-modal-eyebrow {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #a8b4ff; margin-bottom: 6px;
+}
+.type-modal-code-badge {
+  display: inline-block; font-family: monospace; font-size: 0.78rem;
+  color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+}
+.type-modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.45rem; color: white; line-height: 1.2; margin-bottom: 12px;
+}
+.type-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.type-modal-tag {
+  padding: 4px 10px; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700; border: 1px solid;
+}
+.tmt-b { color: #a8b4ff; border-color: rgba(168,180,255,0.3); background: rgba(91,110,245,0.2); }
+.tmt-s { color: #86efac; border-color: rgba(134,239,172,0.3); background: rgba(52,201,138,0.2); }
+.tmt-e { color: #fcd34d; border-color: rgba(252,211,77,0.3); background: rgba(245,166,35,0.2); }
+.tmt-a { color: #fca5a5; border-color: rgba(252,165,165,0.3); background: rgba(245,91,122,0.2); }
+
+.type-modal-body { padding: 20px 24px 24px; }
+
+.tm-section { margin-bottom: 18px; }
+.tm-section-title {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tm-axis-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 12px; border-radius: 12px;
+  margin-bottom: 7px; border: 1px solid var(--border);
+  background: var(--bg);
+}
+.tm-axis-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.tm-axis-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.tm-axis-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+.tm-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+@media(max-width: 420px) { .tm-2col { grid-template-columns: 1fr; } }
+
+.tm-box {
+  background: var(--bg); border-radius: 12px;
+  padding: 12px; border: 1px solid var(--border);
+}
+.tm-box-label {
+  font-size: 0.67rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+}
+.tm-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tm-chip-job { padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; background: var(--s-light); color: #1a7a52; }
+.tm-chip-rel { padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; background: var(--b-light); color: #3730a3; }
+
+.tm-rel-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.tm-rel-row:last-child { border-bottom: none; }
+.tm-rel-type { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.tm-rel-desc { font-size: 0.81rem; color: var(--ink2); line-height: 1.45; }
+
+.tm-famous-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 0.81rem; color: var(--ink2); }
+.tm-famous-item:last-child { border-bottom: none; }
+
+.tm-footer { text-align: center; padding-top: 16px; border-top: 1px solid var(--border); margin-top: 4px; }
+.tm-footer p { font-size: 0.73rem; color: var(--muted); margin-bottom: 10px; }
+.tm-close-btn {
+  padding: 11px 30px; border-radius: 100px;
+  background: var(--grad); color: white;
+  font-size: 0.88rem; font-weight: 700; border: none;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(91,110,245,0.3);
+  transition: transform 0.15s;
+}
+.tm-close-btn:hover { transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<!-- ═══ LANDING ═══ -->
+<div id="screen-landing" class="screen active">
+  <div class="landing-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="landing-content">
+    <div class="landing-eyebrow">종합 성격 진단 시스템</div>
+    <h1 class="landing-title">나는 <em>누구</em>인가</h1>
+    <p class="landing-sub">
+      Big Five · VIA 강점 · Enneagram · 애착 유형<br>
+      4가지 심리 축의 교차점에서 발견하는 나만의 유형
+    </p>
+    <div class="landing-stats">
+      <div class="stat-item">
+        <div class="stat-num">1,944</div>
+        <div class="stat-label">고유 유형</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">심리 축</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">~5분</div>
+        <div class="stat-label">소요 시간</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">
+      진단 시작하기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <div class="landing-axes">
+      <span class="axis-pill">🔵 Big Five 성격 패턴</span>
+      <span class="axis-pill">🟢 VIA 강점 클러스터</span>
+      <span class="axis-pill">🟠 Enneagram 동기</span>
+      <span class="axis-pill">🔴 애착 유형</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="screen-quiz" class="screen">
+  <header class="quiz-header">
+    <div class="quiz-logo">나는 <span>누구</span>인가</div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">Part 1 / 4</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </header>
+
+  <div class="quiz-body">
+    <!-- PART 1: Big Five -->
+    <div id="part1">
+      <div class="part-header">
+        <div class="part-badge" style="background:#eef0ff;font-size:1.3rem">🔵</div>
+        <div class="part-info">
+          <h2>Big Five 성격 특성</h2>
+          <p>각 문항을 1점(전혀 아니다) ~ 5점(매우 그렇다)으로 평가해 주세요</p>
+        </div>
+      </div>
+
+      <div class="section-title">외향성 (Extraversion)</div>
+      <div id="q-bigfive"></div>
+
+      <div class="quiz-nav">
+        <button class="btn-nav btn-next" onclick="goPart(2)" id="part1Next">
+          다음 단계 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PART 2: VIA -->
+    <div id="part2" class="hidden">
+      <div class="part-header">
+        <div class="part-badge" style="background:#edfaf4;font-size:1.3rem">🟢</div>
+        <div class="part-info">
+          <h2>VIA 강점 평가</h2>
+          <p>각 강점 영역을 1~5점으로 평가해 주세요</p>
+        </div>
+      </div>
+      <table class="via-table">
+        <thead>
+          <tr><th>강점 영역</th><th>설명</th><th style="text-align:right;white-space:nowrap">점수 (1~5)</th></tr>
+        </thead>
+        <tbody id="via-body"></tbody>
+      </table>
+      <div class="quiz-nav">
+        <button class="btn-nav btn-prev" onclick="goPart(1)">← 이전</button>
+        <button class="btn-nav btn-next" onclick="goPart(3)" id="part2Next">다음 단계 →</button>
+      </div>
+    </div>
+
+    <!-- PART 3: Enneagram -->
+    <div id="part3" class="hidden">
+      <div class="part-header">
+        <div class="part-badge" style="background:#fff8ec;font-size:1.3rem">🟠</div>
+        <div class="part-info">
+          <h2>Enneagram 동기 유형</h2>
+          <p>각 유형이 나와 얼마나 일치하는지 점수를 매겨 주세요</p>
+        </div>
+      </div>
+      <div class="ennea-grid" id="ennea-grid"></div>
+      <div class="quiz-nav">
+        <button class="btn-nav btn-prev" onclick="goPart(2)">← 이전</button>
+        <button class="btn-nav btn-next" onclick="goPart(4)" id="part3Next">다음 단계 →</button>
+      </div>
+    </div>
+
+    <!-- PART 4: Attachment -->
+    <div id="part4" class="hidden">
+      <div class="part-header">
+        <div class="part-badge" style="background:#fff0f3;font-size:1.3rem">🔴</div>
+        <div class="part-info">
+          <h2>애착 유형</h2>
+          <p>관계에서 나를 가장 잘 설명하는 유형을 선택해 주세요</p>
+        </div>
+      </div>
+      <div class="attach-grid" id="attach-grid"></div>
+      <div class="quiz-nav">
+        <button class="btn-nav btn-prev" onclick="goPart(3)">← 이전</button>
+        <button class="btn-nav btn-next" onclick="calcResult()" id="part4Next">결과 보기 ✨</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CALCULATING ═══ -->
+<div id="screen-calculating" class="screen">
+  <div class="calc-ring"></div>
+  <div class="calc-text">1,944가지 유형 중 분석 중...</div>
+  <div class="calc-code" id="calcCode"></div>
+</div>
+
+<!-- ═══ RESULT ═══ -->
+<div id="screen-result" class="screen">
+  <div class="result-hero">
+    <div class="result-hero-orbs">
+      <div class="orb orb1"></div><div class="orb orb2"></div>
+    </div>
+    <div class="result-hero-inner">
+      <div class="result-eyebrow">당신의 성격 유형</div>
+      <div class="result-index" id="r-index">#0001</div>
+      <h1 class="result-title" id="r-title">-</h1>
+      <div class="result-code-badge" id="r-code">-</div>
+      <div class="result-axis-tags" id="r-axis-tags"></div>
+    </div>
+  </div>
+
+  <div class="result-body">
+    <div class="result-grid-top">
+      <!-- 레이더 차트 -->
+      <div class="result-card">
+        <div class="card-label">성격 레이더 차트</div>
+        <canvas id="radarCanvas" width="240" height="240"></canvas>
+      </div>
+      <!-- 핵심 요약 -->
+      <div class="result-card" id="r-summary-card">
+        <div class="card-label">핵심 프로파일</div>
+        <div id="r-summary"></div>
+      </div>
+    </div>
+
+    <!-- 4축 상세 -->
+    <div id="r-axis-detail"></div>
+
+    <!-- 추가 정보 그리드 -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-title">💼 추천 직업 / 직군</div>
+        <div class="job-list" id="r-jobs"></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🤝 관계 스타일</div>
+        <div id="r-relation"></div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-title">⚡ 스트레스 반응 패턴</div>
+        <div class="stress-text" id="r-stress"></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🌱 성장 과제</div>
+        <ul class="growth-list" id="r-growth"></ul>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-title">💞 잘 맞는 궁합 유형</div>
+        <div class="compat-chips" id="r-compat"></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🌟 유사한 유명인</div>
+        <ul class="famous-list" id="r-famous"></ul>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-restart btn-restart-outline" onclick="restartQuiz()">🔄 다시 진단하기</button>
+      <button class="btn-restart btn-restart-fill" onclick="shareResult()">결과 공유하기 ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+
+const BIG_FIVE_Q = [
+  {cat:'외향성', text:'사람들과 함께 있을 때 에너지가 충전된다'},
+  {cat:'외향성', text:'처음 만난 사람과도 쉽게 대화를 시작한다'},
+  {cat:'외향성', text:'모임에서 적극적으로 의견을 내고 주도한다'},
+  {cat:'외향성', text:'주목받는 것이 불편하지 않다'},
+  {cat:'개방성', text:'새로운 아이디어나 경험을 적극적으로 탐색한다'},
+  {cat:'개방성', text:'예술·철학·추상적 개념에 흥미를 느낀다'},
+  {cat:'개방성', text:'변화를 두려워하기보다 기회로 받아들인다'},
+  {cat:'개방성', text:'다양한 관점에서 문제를 바라본다'},
+  {cat:'성실성', text:'목표를 세우면 꾸준히 실행에 옮긴다'},
+  {cat:'성실성', text:'체계적이고 계획적으로 일을 처리한다'},
+  {cat:'성실성', text:'마감 기한을 철저히 지킨다'},
+  {cat:'성실성', text:'세부사항까지 꼼꼼하게 확인한다'},
+  {cat:'친화성', text:'타인의 감정과 필요를 잘 파악하고 배려한다'},
+  {cat:'친화성', text:'갈등보다 협력과 조화를 선호한다'},
+  {cat:'친화성', text:'다른 사람을 돕는 것에서 보람을 느낀다'},
+  {cat:'친화성', text:'신뢰하고 협력적인 태도를 유지한다'},
+  {cat:'신경증', text:'스트레스나 불안을 자주 느낀다'},
+  {cat:'신경증', text:'감정 기복이 있거나 걱정이 많다'},
+  {cat:'신경증', text:'부정적 사건에 민감하게 반응한다'},
+  {cat:'신경증', text:'자신감이 부족하거나 불안할 때가 많다'},
+];
+
+const VIA_Q = [
+  {name:'창의성', desc:'새로운 아이디어를 내고 문제를 독창적으로 해결한다'},
+  {name:'호기심', desc:'새로운 것을 배우는 것을 좋아하고 깊이 탐구한다'},
+  {name:'용기', desc:'두려움에도 불구하고 옳다고 생각하는 일을 행동으로 옮긴다'},
+  {name:'리더십', desc:'사람들을 이끌고 목표를 향해 팀을 동기부여한다'},
+  {name:'감사', desc:'매일 작은 일에도 감사함을 느끼고 자주 표현한다'},
+  {name:'공감·친절', desc:'다른 사람의 감정을 잘 이해하고 진심으로 돕고 싶어 한다'},
+  {name:'성실·끈기', desc:'한 번 시작한 일은 끝까지 완수하고 꾸준히 노력한다'},
+  {name:'학습욕·지혜', desc:'지식을 깊이 습득하고 복잡한 문제를 분석하고 통찰한다'},
+  {name:'공정성', desc:'공평하게 대하고 불공정한 일을 보면 바로잡으려 한다'},
+  {name:'절제', desc:'충동을 잘 조절하고 장기 목표를 위해 현재 욕구를 조절한다'},
+  {name:'희망·낙관성', desc:'미래를 긍정적으로 보고 어려운 상황에서도 좋은 결과를 기대한다'},
+  {name:'유머·재치', desc:'유머러스하게 상황을 풀고 주변 사람들을 웃게 만든다'},
+];
+
+const ENNEA_Q = [
+  {num:1, name:'완벽주의자', mot:'완벽·책임', desc:'높은 기준, 개선 의지'},
+  {num:2, name:'조력자', mot:'사랑·도움', desc:'타인 우선, 헌신'},
+  {num:3, name:'성취자', mot:'성공·인정', desc:'목표 달성, 유능함'},
+  {num:4, name:'개성주의자', mot:'독창성·정체성', desc:'독특한 자아, 감정 표현'},
+  {num:5, name:'탐구자', mot:'지식·이해', desc:'관찰, 지식 탐구'},
+  {num:6, name:'충성가', mot:'안전·신뢰', desc:'안정, 충성, 대비'},
+  {num:7, name:'열정가', mot:'자유·경험', desc:'새로운 경험, 즐거움'},
+  {num:8, name:'도전자', mot:'힘·자율', desc:'강인함, 정의, 보호'},
+  {num:9, name:'평화주의자', mot:'조화·평온', desc:'갈등 회피, 중재'},
+];
+
+const ATTACH_Q = [
+  {code:'At1', name:'안정형', icon:'🌿', desc:'관계에서 신뢰와 안정감을 느끼고 건강한 친밀감을 형성함. 3번 문항이 높고 나머지 낮음'},
+  {code:'At2', name:'불안형', icon:'🌊', desc:'버려질까 두려워 관계에 과도하게 의존하거나 확인을 자주 구함. 1·4번 높음'},
+  {code:'At3', name:'회피형', icon:'🌙', desc:'친밀함을 불편해하며 독립성을 과도하게 유지하려는 경향. 2번 높음'},
+  {code:'At4', name:'공포회피형', icon:'🌀', desc:'친밀함을 원하면서도 동시에 두려워하는 복잡한 패턴. 1·2·4·5번 모두 높음'},
+];
+
+// 결과 데이터
+const JOBS = {
+  B1:['홍보·마케팅 전문가','영업 관리자','이벤트 기획자','강사·코치','방송 진행자'],
+  B2:['연구원','작가·편집자','프로그래머','사서','심리상담사'],
+  B3:['UX 디자이너','스타트업 창업자','예술가','여행 작가','혁신 컨설턴트'],
+  B4:['프로젝트 매니저','회계사','외과의사','법조인','품질관리 전문가'],
+  B5:['사회복지사','HR 전문가','간호사','초등교사','중재 전문가'],
+  B6:['심리상담사','시인·소설가','음악가','영화감독','미술치료사'],
+  B7:['기업 임원','군 장교','스포츠 감독','정치인','기업가'],
+  B8:['크리에이티브 디렉터','사회적 기업가','커뮤니티 매니저','문화기획자','교육 혁신가'],
+  B9:['컨설턴트','외교관','프리랜서 전문가','경영전략가','통합 치료사'],
+};
+const S_JOBS = {
+  S1:['혁신 연구원','광고 크리에이터','게임 디자이너'],
+  S2:['NGO 리더','군 지휘관','사회개혁가'],
+  S3:['호스피스 전문가','아동 심리사','봉사단체 운영자'],
+  S4:['운동선수','외과 전문의','건축 시공 관리자'],
+  S5:['코미디언','동기부여 강사','긍정심리 코치'],
+  S6:['철학 교수','데이터 과학자','전략 애널리스트'],
+};
+const RELATIONS = {
+  B1:{연인:'애정 표현이 풍부하고 함께하는 활동을 즐김',친구:'넓은 인맥, 파티·모임의 중심',동료:'팀 분위기를 활기차게 만드는 촉진자'},
+  B2:{연인:'깊고 진중한 유대를 추구, 1:1 시간 소중히',친구:'소수 친밀한 관계 선호, 깊은 대화',동료:'조용하지만 신뢰받는 전문가'},
+  B3:{연인:'새로운 경험을 함께 나누고 지적 자극',친구:'흥미로운 아이디어를 공유하는 지적 동반자',동료:'창의적 아이디어로 팀에 영감을 줌'},
+  B4:{연인:'안정적이고 책임감 있는 파트너',친구:'믿음직하고 계획적인 활동 선호',동료:'체계적이고 마감을 잘 지키는 팀원'},
+  B5:{연인:'배려심 깊고 상대의 필요를 먼저 챙김',친구:'따뜻한 경청자, 갈등 중재 역할',동료:'팀 화합을 위해 헌신하는 협력자'},
+  B6:{연인:'감정적 교류를 깊이 나누고 공감',친구:'감수성이 풍부해 진심 어린 위로',동료:'팀원 감정 변화를 세밀하게 파악하고 지원'},
+  B7:{연인:'명확한 방향을 제시하고 보호하려는 성향',친구:'추진력 있고 함께 목표를 달성',동료:'팀을 이끌고 성과를 만드는 리더'},
+  B8:{연인:'창의적인 방식으로 사랑을 표현',친구:'개성 있는 방식으로 유대를 나눔',동료:'아이디어와 공감을 결합한 혁신 팀원'},
+  B9:{연인:'상황에 따라 유연하게 맞춰주는 파트너',친구:'다양한 성격과 잘 어울리는 편안한 친구',동료:'팀 내 균형자, 다양한 포지션 소화'},
+};
+const STRESS = {
+  B1:'과도한 사교 활동으로 번아웃, 또는 혼자 남겨지는 것을 극도로 두려워하는 경향이 있습니다.',
+  B2:'과도한 자극에 압도되어 고립을 선택하거나 소통을 차단하는 경향이 있습니다.',
+  B3:'선택지가 너무 많아 결정 장애를 겪거나, 지루함에 충동적 결정을 내리기도 합니다.',
+  B4:'완벽하지 못한 결과에 자책하거나, 통제 불가 상황에서 강한 불안을 느낍니다.',
+  B5:'자신의 필요를 억누르다 한꺼번에 폭발하거나 감정이 소진되는 경향이 있습니다.',
+  B6:'감정 기복이 커지고 사소한 자극에도 예민하게 반응하게 됩니다.',
+  B7:'지나친 마이크로매니지먼트 또는 독단적 결정으로 주변과 갈등을 빚기도 합니다.',
+  B8:'과도한 공감으로 자신의 경계가 무너지고 창의력이 고갈되는 경험을 합니다.',
+  B9:'우유부단해지거나 어느 역할도 제대로 수행하지 못한다는 불안감을 느낍니다.',
+};
+const GROWTH = {
+  B1:['혼자 있는 시간을 두려워하지 않고 내면의 소리 듣기','깊이 없는 관계보다 진정한 연결에 투자하기'],
+  B2:['필요한 때 먼저 도움을 요청하는 연습','사람들과의 연결이 에너지를 빼앗지 않음을 경험하기'],
+  B3:['한 가지에 집중하고 완성하는 경험 쌓기','불확실성을 즐기되 실행력도 함께 키우기'],
+  B4:['완벽하지 않아도 괜찮다는 자기 수용 연습','유연성과 즉흥성을 허용하기'],
+  B5:['자신의 필요와 경계를 명확히 표현하는 연습','No라고 말하는 건강한 거절 능력 기르기'],
+  B6:['감정을 행동 전에 정리하는 루틴 만들기','부정적 자극에 반응하기 전 잠시 멈추는 습관'],
+  B7:['팀원을 믿고 권한을 위임하는 연습','결과만큼 과정과 관계도 중시하기'],
+  B8:['자신만의 경계를 설정하고 에너지를 보호하기','창의적 활동에 혼자만의 시간 확보하기'],
+  B9:['명확한 자기 의견을 갖고 표현하는 연습','역할을 정하고 한 곳에 집중하는 경험 쌓기'],
+};
+const COMPAT_B = {B1:['B5','B4','B9'],B2:['B3','B8','B5'],B3:['B2','B6','B5'],B4:['B1','B5','B9'],B5:['B1','B4','B7'],B6:['B3','B8','B5'],B7:['B5','B4','B9'],B8:['B2','B6','B5'],B9:['B1','B7','B4']};
+const COMPAT_EN = {1:[2,7],2:[1,3,8],3:[6,9],4:[1,5],5:[4,6],6:[3,9],7:[1,2],8:[2,9],9:[3,6]};
+const FAMOUS_EN = {
+  En1:['미셸 오바마','마하트마 간디','힐러리 클린턴'],
+  En2:['마더 테레사','다이애나 왕세자비','프레드 로저스'],
+  En3:['오프라 윈프리','엘론 머스크','톰 크루즈'],
+  En4:['프리다 칼로','조니 뎁','에이미 와인하우스'],
+  En5:['알베르트 아인슈타인','빌 게이츠','스티븐 호킹'],
+  En6:['제니퍼 애니스턴','브루스 스프링스틴','조지 H.W. 부시'],
+  En7:['로빈 윌리엄스','엘튼 존','리처드 브랜슨'],
+  En8:['마틴 루터 킹','나폴레옹 보나파르트','시어도어 루스벨트'],
+  En9:['달라이 라마','오드리 헵번','모건 프리먼'],
+};
+
+// 1944 유형 데이터 (경량 버전 - 축별 조합으로 동적 생성)
+const BF_MAP = {
+  B1:{name:'외향형',trait:'외향성 강세',desc:'사람들과 함께할 때 에너지를 얻고 적극적으로 소통하는 유형'},
+  B2:{name:'내향형',trait:'내향성 강세',desc:'혼자만의 시간과 깊은 사색을 통해 에너지를 충전하는 유형'},
+  B3:{name:'탐험형',trait:'개방성 강세',desc:'새로운 아이디어와 경험에 열려 있고 창의적 자극을 즐기는 유형'},
+  B4:{name:'실행형',trait:'성실성 강세',desc:'계획적이고 체계적으로 목표를 향해 꾸준히 나아가는 유형'},
+  B5:{name:'조화형',trait:'친화성 강세',desc:'타인과의 관계를 중시하고 협력과 배려를 우선시하는 유형'},
+  B6:{name:'감성형',trait:'신경증 강세',desc:'감정에 민감하고 섬세하며 깊은 공감 능력을 가진 유형'},
+  B7:{name:'리더형',trait:'외향+성실 강세',desc:'외향성과 성실성이 결합되어 목표 지향적 리더십을 발휘하는 유형'},
+  B8:{name:'창조공감형',trait:'개방+친화 강세',desc:'개방성과 친화성이 결합되어 창의적이면서도 따뜻한 유형'},
+  B9:{name:'균형형',trait:'균형적',desc:'특정 성격 강세 없이 상황에 따라 유연하게 적응하는 유형'},
+};
+const S_MAP = {
+  S1:{name:'창조클러스터',top3:'창의성·호기심·학습욕',desc:'독창적 사고로 새로운 가치를 만들어내는 강점'},
+  S2:{name:'리더클러스터',top3:'리더십·용기·공정성',desc:'목표를 향해 사람들을 이끌고 올바름을 추구하는 강점'},
+  S3:{name:'돌봄클러스터',top3:'공감·감사·친절',desc:'타인을 진심으로 이해하고 따뜻하게 돌보는 강점'},
+  S4:{name:'실행클러스터',top3:'성실·절제·끈기',desc:'꾸준한 노력과 자기관리로 목표를 완수하는 강점'},
+  S5:{name:'긍정클러스터',top3:'희망·유머·감사',desc:'밝고 긍정적인 에너지로 주변을 활기차게 만드는 강점'},
+  S6:{name:'탐구클러스터',top3:'학습욕·호기심·지혜',desc:'깊은 지식 탐구와 통찰로 복잡한 문제를 해결하는 강점'},
+};
+const EN_MAP = {
+  En1:{name:'완벽주의자',mot:'완벽·책임',desc:'옳고 그름에 민감하며 높은 기준으로 자신과 세상을 개선하려 함'},
+  En2:{name:'조력자',mot:'사랑·도움',desc:'타인의 필요를 먼저 파악하고 아낌없이 베푸는 것을 삶의 목적으로 삼음'},
+  En3:{name:'성취자',mot:'성공·인정',desc:'목표 달성과 성공을 통해 자신의 가치를 증명하려는 강한 동기를 가짐'},
+  En4:{name:'개성주의자',mot:'독창성·정체성',desc:'자신만의 독특한 정체성을 추구하며 깊은 감정과 창의성을 표현함'},
+  En5:{name:'탐구자',mot:'지식·이해',desc:'세상을 이해하기 위해 지식을 탐구하고 관찰하는 것을 즐김'},
+  En6:{name:'충성가',mot:'안전·신뢰',desc:'안정적인 관계와 믿을 수 있는 시스템을 중시하며 충성스럽게 헌신함'},
+  En7:{name:'열정가',mot:'자유·경험',desc:'새로운 경험과 가능성을 추구하며 삶을 즐겁고 풍요롭게 만들려 함'},
+  En8:{name:'도전자',mot:'힘·자율',desc:'강인한 의지로 환경을 통제하고 약자를 보호하는 타고난 리더'},
+  En9:{name:'평화주의자',mot:'조화·평온',desc:'갈등을 피하고 내면의 평화와 주변의 조화를 추구하며 중재 역할을 함'},
+};
+const AT_MAP = {
+  At1:{name:'안정형',desc:'관계에서 신뢰와 안정감을 기반으로 건강한 친밀감을 형성함'},
+  At2:{name:'불안형',desc:'버려질까 두려워 관계에 과도하게 의존하거나 확인을 자주 구함'},
+  At3:{name:'회피형',desc:'친밀함을 불편해하며 독립성을 과도하게 유지하려는 경향이 있음'},
+  At4:{name:'공포회피형',desc:'친밀함을 원하면서도 동시에 두려워하는 복잡한 관계 패턴을 보임'},
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const answers = {
+  bigfive: new Array(20).fill(0),
+  via: new Array(12).fill(0),
+  ennea: new Array(9).fill(0),
+  attach: null,
+};
+
+// ═══════════════════════════════════════════
+// SCREEN
+// ═══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+function startQuiz() {
+  showScreen('quiz');
+  goPart(1);
+}
+
+function goPart(n) {
+  [1,2,3,4].forEach(i => {
+    const el = document.getElementById(`part${i}`);
+    if (el) el.classList.toggle('hidden', i !== n);
+  });
+  const prog = (n-1) / 4 * 100;
+  document.getElementById('progressFill').style.width = prog + '%';
+  document.getElementById('progressLabel').textContent = `Part ${n} / 4`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════
+// BUILD QUIZ UI
+// ═══════════════════════════════════════════
+function buildBigFive() {
+  const container = document.getElementById('q-bigfive');
+  let currentCat = '';
+  BIG_FIVE_Q.forEach((q, i) => {
+    if (q.cat !== currentCat) {
+      currentCat = q.cat;
+      if (i > 0) {
+        const div = document.createElement('div');
+        div.className = 'section-title';
+        const cats = {외향성:'Extraversion',개방성:'Openness',성실성:'Conscientiousness',친화성:'Agreeableness',신경증:'Neuroticism'};
+        div.textContent = `${q.cat} (${cats[q.cat]})`;
+        container.appendChild(div);
+      }
+    }
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `bf-card-${i}`;
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num" id="bf-num-${i}">${i+1}</div>
+        <div class="q-text">${q.text}</div>
+      </div>
+      <div class="score-labels"><span>전혀 아니다</span><span>매우 그렇다</span></div>
+      <div class="score-row">
+        ${[1,2,3,4,5].map(v => `<button class="score-btn" data-i="${i}" data-v="${v}" onclick="setBF(${i},${v})">${v}</button>`).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function setBF(i, v) {
+  answers.bigfive[i] = v;
+  document.querySelectorAll(`[data-i="${i}"].score-btn`).forEach(b => {
+    b.classList.toggle('selected', +b.dataset.v === v);
+  });
+  const card = document.getElementById(`bf-card-${i}`);
+  card.classList.toggle('answered', v > 0);
+}
+
+function buildVIA() {
+  const tbody = document.getElementById('via-body');
+  VIA_Q.forEach((q, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="via-name">${q.name}</div></td>
+      <td><div class="via-desc">${q.desc}</div></td>
+      <td><div class="via-scores">
+        ${[1,2,3,4,5].map(v => `<button class="via-btn" data-vi="${i}" data-vv="${v}" onclick="setVIA(${i},${v})">${v}</button>`).join('')}
+      </div></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function setVIA(i, v) {
+  answers.via[i] = v;
+  document.querySelectorAll(`[data-vi="${i}"].via-btn`).forEach(b => {
+    b.classList.toggle('selected', +b.dataset.vv === v);
+  });
+}
+
+function buildEnnea() {
+  const grid = document.getElementById('ennea-grid');
+  ENNEA_Q.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'ennea-card';
+    card.id = `en-card-${i}`;
+    card.innerHTML = `
+      <div class="ennea-num">${q.num}</div>
+      <div class="ennea-name">${q.name}</div>
+      <div class="ennea-mot">${q.mot}</div>
+      <div class="ennea-score">
+        ${[1,2,3,4,5].map(v => `<button class="ennea-btn" data-ei="${i}" data-ev="${v}" onclick="setEN(${i},${v})">${v}</button>`).join('')}
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function setEN(i, v) {
+  answers.ennea[i] = v;
+  document.querySelectorAll(`[data-ei="${i}"].ennea-btn`).forEach(b => {
+    b.classList.toggle('selected', +b.dataset.ev === v);
+  });
+  document.getElementById(`en-card-${i}`).classList.toggle('selected', v >= 3);
+}
+
+function buildAttach() {
+  const grid = document.getElementById('attach-grid');
+  ATTACH_Q.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'attach-card';
+    card.id = `at-card-${i}`;
+    card.innerHTML = `
+      <div class="attach-icon">${q.icon}</div>
+      <div class="attach-name">${q.name}</div>
+      <div class="attach-desc">${q.desc}</div>`;
+    card.onclick = () => {
+      answers.attach = q.code;
+      document.querySelectorAll('.attach-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    };
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════
+// CALCULATE
+// ═══════════════════════════════════════════
+function calcResult() {
+  showScreen('calculating');
+
+  setTimeout(() => {
+    // B축 결정
+    const bf = answers.bigfive;
+    const e_score = (bf[0]+bf[1]+bf[2]+bf[3]) / 4;
+    const o_score = (bf[4]+bf[5]+bf[6]+bf[7]) / 4;
+    const c_score = (bf[8]+bf[9]+bf[10]+bf[11]) / 4;
+    const a_score = (bf[12]+bf[13]+bf[14]+bf[15]) / 4;
+    const n_score = (bf[16]+bf[17]+bf[18]+bf[19]) / 4;
+
+    const scores = {e:e_score||3, o:o_score||3, c:c_score||3, a:a_score||3, n:n_score||3};
+    const maxScore = Math.max(scores.e, scores.o, scores.c, scores.a, scores.n);
+    const secMax = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+
+    let bCode;
+    if (secMax[0][1] - secMax[1][1] < 0.5) {
+      // 두 개 강세
+      const top2 = [secMax[0][0], secMax[1][0]].sort().join('');
+      if (top2.includes('e') && top2.includes('c')) bCode = 'B7';
+      else if (top2.includes('o') && top2.includes('a')) bCode = 'B8';
+      else bCode = 'B9';
+    } else {
+      const top = secMax[0][0];
+      bCode = {e:'B1',o:'B3',c:'B4',a:'B5',n:'B6'}[top] || 'B9';
+      if (scores.e < 2.5 && top !== 'e') bCode = bCode === 'B1' ? 'B2' : bCode;
+      if (scores.e < 2.5) {
+        if (top === 'e') bCode = 'B2';
+      }
+    }
+    if (scores.e < 2.5 && secMax[0][0] !== 'e') {
+      // 내향 우세
+    }
+    // 내향성 재확인
+    const introBonus = 5 - scores.e;
+    if (introBonus > scores[secMax[0][0]] - 2.5 && scores.e < 2.5) bCode = 'B2';
+
+    // S축 결정 - VIA 점수 클러스터
+    const via = answers.via;
+    const s_clusters = {
+      S1: (via[0]+via[1]+via[7]) / 3,
+      S2: (via[2]+via[3]+via[8]) / 3,
+      S3: (via[4]+via[5]) / 2,
+      S4: (via[6]+via[9]) / 2,
+      S5: (via[10]+via[11]+via[4]) / 3,
+      S6: (via[7]+via[1]+via[8]) / 3,
+    };
+    const sCode = Object.entries(s_clusters).sort((a,b)=>b[1]-a[1])[0][0] || 'S1';
+
+    // En축 결정
+    const enScores = answers.ennea.map((v,i) => ({i, v: v||0}));
+    const topEn = enScores.sort((a,b)=>b.v-a.v)[0].i + 1;
+    const enCode = `En${topEn}`;
+
+    // At축
+    const atCode = answers.attach || 'At1';
+
+    // 인덱스 계산
+    const bNum = parseInt(bCode[1]);
+    const sNum = parseInt(sCode[1]);
+    const enNum = parseInt(enCode.slice(2));
+    const atNum = parseInt(atCode.slice(2));
+    const idx = (bNum-1)*216 + (sNum-1)*24 + (enNum-1)*4 + (atNum-1) + 1;
+
+    document.getElementById('calcCode').textContent = `${bCode}-${sCode}-${enCode}-${atCode}`;
+
+    setTimeout(() => showResult(bCode, sCode, enCode, atCode, idx, scores), 1200);
+  }, 300);
+}
+
+function getTypeName(b, e) {
+  const b_adj = {B1:'사교적',B2:'사색하는',B3:'탐험하는',B4:'성실한',B5:'따뜻한',B6:'감성적',B7:'주도하는',B8:'창조적',B9:'유연한'};
+  const e_noun = {En1:'완벽주의자',En2:'조력자',En3:'성취자',En4:'예술가',En5:'탐구자',En6:'수호자',En7:'모험가',En8:'리더',En9:'중재자'};
+  const s_suffix_map = {S1:'창조형',S2:'리더형',S3:'돌봄형',S4:'실행형',S5:'긍정형',S6:'지혜형'};
+  return `${b_adj[b]} ${e_noun[e]}`;
+}
+
+// ═══════════════════════════════════════════
+// SHOW RESULT
+// ═══════════════════════════════════════════
+function showResult(bCode, sCode, enCode, atCode, idx, scores) {
+  showScreen('result');
+
+  const bf = BF_MAP[bCode];
+  const sm = S_MAP[sCode];
+  const en = EN_MAP[enCode];
+  const at = AT_MAP[atCode];
+  const code = `${bCode}-${sCode}-${enCode}-${atCode}`;
+  const typeName = getTypeName(bCode, enCode);
+  const sNum = parseInt(sCode[1]);
+  const s_suffix = {S1:'창조형',S2:'리더형',S3:'돌봄형',S4:'실행형',S5:'긍정형',S6:'지혜형'}[sCode];
+
+  document.getElementById('r-index').textContent = `#${String(idx).padStart(4,'0')} / 1,944`;
+  document.getElementById('r-title').textContent = `${typeName} (${s_suffix})`;
+  document.getElementById('r-code').textContent = code;
+
+  // 축 태그
+  const tagEl = document.getElementById('r-axis-tags');
+  tagEl.innerHTML = `
+    <span class="r-tag r-tag-b">🔵 ${bf.name}</span>
+    <span class="r-tag r-tag-s">🟢 ${sm.name}</span>
+    <span class="r-tag r-tag-e">🟠 ${en.name}</span>
+    <span class="r-tag r-tag-a">🔴 ${at.name}</span>`;
+
+  // 레이더 차트
+  drawRadar(scores);
+
+  // 핵심 요약
+  document.getElementById('r-summary').innerHTML = `
+    <div style="margin-bottom:12px">
+      <div style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Big Five 패턴</div>
+      <div style="font-size:.88rem;line-height:1.6;color:var(--ink2)">${bf.desc}</div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">핵심 강점</div>
+      <div style="font-size:.88rem;color:var(--ink2)">${sm.top3}</div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">핵심 동기</div>
+      <div style="font-size:.88rem;color:var(--ink2)">${en.mot}</div>
+    </div>
+    <div>
+      <div style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">관계 스타일</div>
+      <div style="font-size:.88rem;color:var(--ink2)">${at.name}</div>
+    </div>`;
+
+  // 4축 상세
+  const axisEl = document.getElementById('r-axis-detail');
+  const axisSections = [
+    {color:'var(--b)',dotColor:'#5b6ef5',hdr:`🔵 Big Five · ${bf.name}`,sub:bf.trait,desc:bf.desc},
+    {color:'var(--s)',dotColor:'#34c98a',hdr:`🟢 강점 · ${sm.top3}`,sub:sm.name,desc:sm.desc},
+    {color:'var(--e)',dotColor:'#f5a623',hdr:`🟠 Enneagram · ${en.name}`,sub:en.mot,desc:en.desc},
+    {color:'var(--a)',dotColor:'#f55b7a',hdr:`🔴 애착 · ${at.name}`,sub:'관계 패턴',desc:at.desc},
+  ];
+  axisEl.innerHTML = axisSections.map(s => `
+    <div class="axis-section" style="border-left:4px solid ${s.dotColor}">
+      <div class="axis-section-header" style="border-bottom:1px solid var(--border)">
+        <div class="axis-dot" style="background:${s.dotColor}"></div>
+        <div class="axis-section-title">${s.hdr}</div>
+        <div class="axis-section-sub">${s.sub}</div>
+      </div>
+      <div class="axis-section-body" style="padding-top:14px">
+        <div class="axis-section-desc">${s.desc}</div>
+      </div>
+    </div>`).join('');
+
+  // 추천 직업
+  const jobs = [...(JOBS[bCode]||[]).slice(0,3), ...(S_JOBS[sCode]||[]).slice(0,2)];
+  document.getElementById('r-jobs').innerHTML = jobs.map(j => `<span class="job-tag">${j}</span>`).join('');
+
+  // 관계 스타일
+  const rel = RELATIONS[bCode] || {연인:'-',친구:'-',동료:'-'};
+  document.getElementById('r-relation').innerHTML = ['연인','친구','동료'].map(k => `
+    <div class="relation-row">
+      <div class="relation-type">${{연인:'💑 연인',친구:'👫 친구',동료:'💼 동료'}[k]}</div>
+      <div class="relation-desc">${rel[k]}</div>
+    </div>`).join('');
+
+  // 스트레스
+  document.getElementById('r-stress').textContent = STRESS[bCode] || '-';
+
+  // 성장 과제
+  const growth = GROWTH[bCode] || [];
+  document.getElementById('r-growth').innerHTML = growth.map(g => `
+    <li><span class="growth-bullet">→</span>${g}</li>`).join('');
+
+  // 궁합 (클릭 시 모달 오픈)
+  const compatB = COMPAT_B[bCode] || [];
+  const enNum2 = parseInt(enCode.slice(2));
+  const compatEN = (COMPAT_EN[enNum2]||[]).map(n => `En${n}`);
+  document.getElementById('r-compat').innerHTML =
+    [...compatB, ...compatEN].map(c =>
+      `<span class="compat-chip" onclick="openCompatModal('${c}')" title="${c} 유형 상세 보기">${c}</span>`
+    ).join('');
+
+  // 유명인
+  const famous = FAMOUS_EN[enCode] || [];
+  document.getElementById('r-famous').innerHTML = famous.map(f => `
+    <li><span class="famous-star">⭐</span>${f}</li>`).join('');
+
+  window.scrollTo({top:0});
+}
+
+// ═══════════════════════════════════════════
+// RADAR CHART (Canvas)
+// ═══════════════════════════════════════════
+function drawRadar(scores) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const size = 220;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  canvas.style.width = size + 'px';
+  canvas.style.height = size + 'px';
+  ctx.scale(dpr, dpr);
+
+  const cx = size / 2, cy = size / 2;
+  const r = size / 2 - 32;
+  const labels = ['외향성', '개방성', '성실성', '친화성', '안정성(역)'];
+  const vals = [
+    (scores.e || 3) / 5,
+    (scores.o || 3) / 5,
+    (scores.c || 3) / 5,
+    (scores.a || 3) / 5,
+    1 - (scores.n || 3) / 5,
+  ];
+  const n = vals.length;
+
+  // 배경 그리드
+  [0.25, 0.5, 0.75, 1].forEach(level => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const angle = Math.PI / 2 + 2 * Math.PI * i / n;
+      const x = cx + r * level * Math.cos(angle);
+      const y = cy - r * level * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#e4e4f0';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // 축선
+  for (let i = 0; i < n; i++) {
+    const angle = Math.PI / 2 + 2 * Math.PI * i / n;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(angle), cy - r * Math.sin(angle));
+    ctx.strokeStyle = '#e4e4f0';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // 데이터 면
+  ctx.beginPath();
+  vals.forEach((v, i) => {
+    const angle = Math.PI / 2 + 2 * Math.PI * i / n;
+    const x = cx + r * v * Math.cos(angle);
+    const y = cy - r * v * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+  grad.addColorStop(0, 'rgba(91,110,245,0.5)');
+  grad.addColorStop(1, 'rgba(168,85,247,0.25)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = '#5b6ef5';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 점
+  vals.forEach((v, i) => {
+    const angle = Math.PI / 2 + 2 * Math.PI * i / n;
+    const x = cx + r * v * Math.cos(angle);
+    const y = cy - r * v * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#5b6ef5';
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
+
+  // 레이블
+  ctx.font = `600 10px 'Noto Sans KR', sans-serif`;
+  ctx.fillStyle = '#6b6b8a';
+  ctx.textAlign = 'center';
+  vals.forEach((v, i) => {
+    const angle = Math.PI / 2 + 2 * Math.PI * i / n;
+    const lx = cx + (r + 20) * Math.cos(angle);
+    const ly = cy - (r + 20) * Math.sin(angle);
+    ctx.fillText(labels[i], lx, ly + 4);
+  });
+}
+
+// ═══════════════════════════════════════════
+// MISC
+// ═══════════════════════════════════════════
+function restartQuiz() {
+  answers.bigfive.fill(0);
+  answers.via.fill(0);
+  answers.ennea.fill(0);
+  answers.attach = null;
+  // UI 초기화
+  document.querySelectorAll('.score-btn,.via-btn,.ennea-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('answered'));
+  document.querySelectorAll('.attach-card,.ennea-card').forEach(c => c.classList.remove('selected'));
+  showScreen('landing');
+}
+
+function shareResult() {
+  const title = document.getElementById('r-title').textContent;
+  const code = document.getElementById('r-code').textContent;
+  if (navigator.share) {
+    navigator.share({ title: '나는 누구인가 — 성격 유형 진단', text: `내 성격 유형: ${title} (${code})` });
+  } else {
+    const text = `내 성격 유형: ${title} (${code})`;
+    navigator.clipboard.writeText(text).then(() => alert('결과가 클립보드에 복사되었습니다!'));
+  }
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+buildBigFive();
+buildVIA();
+buildEnnea();
+buildAttach();
+
+// ═══════════════════════════════════════════
+// 궁합 유형 팝업 모달
+// ═══════════════════════════════════════════
+
+function openCompatModal(axisCode) {
+  // 코드 파싱: 'B3' 또는 'En5' 형태
+  let bCode, sCode, enCode, atCode;
+
+  if (axisCode.startsWith('En')) {
+    // En축 코드 → B축은 현재 결과에서, 나머지는 대표값으로
+    const currentCode = document.getElementById('r-code').textContent.trim();
+    const parts = currentCode.split('-');
+    bCode  = parts[0] || 'B5';
+    sCode  = parts[1] || 'S3';
+    enCode = axisCode;
+    atCode = parts[3] || 'At1';
+  } else {
+    // B축 코드 → En축은 현재 결과에서
+    const currentCode = document.getElementById('r-code').textContent.trim();
+    const parts = currentCode.split('-');
+    bCode  = axisCode;
+    sCode  = parts[1] || 'S3';
+    enCode = parts[2] || 'En1';
+    atCode = parts[3] || 'At1';
+  }
+
+  const bf = BF_MAP[bCode]  || BF_MAP['B5'];
+  const sm = S_MAP[sCode]   || S_MAP['S3'];
+  const en = EN_MAP[enCode] || EN_MAP['En1'];
+  const at = AT_MAP[atCode] || AT_MAP['At1'];
+
+  const bNum = parseInt(bCode[1]);
+  const sNum = parseInt(sCode[1]);
+  const enNum = parseInt(enCode.slice(2));
+  const atNum = parseInt(atCode.slice(2));
+  const idx = (bNum-1)*216 + (sNum-1)*24 + (enNum-1)*4 + (atNum-1) + 1;
+
+  const code = `${bCode}-${sCode}-${enCode}-${atCode}`;
+  const typeName = getTypeName(bCode, enCode);
+  const sSuffix = {S1:'창조형',S2:'리더형',S3:'돌봄형',S4:'실행형',S5:'긍정형',S6:'지혜형'}[sCode] || '';
+
+  // 직업
+  const jobs = [...(JOBS[bCode]||[]).slice(0,3), ...(S_JOBS[sCode]||[]).slice(0,2)];
+  // 관계
+  const rel = RELATIONS[bCode] || {연인:'-',친구:'-',동료:'-'};
+  // 유명인
+  const famous = FAMOUS_EN[enCode] || [];
+  // 스트레스
+  const stress = STRESS[bCode] || '-';
+  // 성장
+  const growth = GROWTH[bCode] || [];
+
+  const overlay = document.getElementById('typeModalOverlay');
+  const content = document.getElementById('typeModalContent');
+
+  content.innerHTML = `
+    <div class="type-modal-header">
+      <button class="type-modal-close" onclick="closeCompatModal()">✕</button>
+      <div class="type-modal-eyebrow">궁합 유형 · #${String(idx).padStart(4,'0')} / 1,944</div>
+      <div class="type-modal-code-badge">${code}</div>
+      <div class="type-modal-title">${typeName} (${sSuffix})</div>
+      <div class="type-modal-tags">
+        <span class="type-modal-tag tmt-b">🔵 ${bf.name}</span>
+        <span class="type-modal-tag tmt-s">🟢 ${sm.name}</span>
+        <span class="type-modal-tag tmt-e">🟠 ${en.name}</span>
+        <span class="type-modal-tag tmt-a">🔴 ${at.name}</span>
+      </div>
+    </div>
+    <div class="type-modal-body">
+
+      <div class="tm-section">
+        <div class="tm-section-title">4축 성격 프로파일</div>
+        <div class="tm-axis-row">
+          <div class="tm-axis-dot" style="background:#5b6ef5"></div>
+          <div>
+            <div class="tm-axis-name">🔵 ${bCode} · ${bf.name}</div>
+            <div class="tm-axis-desc">${bf.desc}</div>
+          </div>
+        </div>
+        <div class="tm-axis-row">
+          <div class="tm-axis-dot" style="background:#34c98a"></div>
+          <div>
+            <div class="tm-axis-name">🟢 ${sCode} · ${sm.name}</div>
+            <div class="tm-axis-desc">${sm.desc} · <b>${sm.top3}</b></div>
+          </div>
+        </div>
+        <div class="tm-axis-row">
+          <div class="tm-axis-dot" style="background:#f5a623"></div>
+          <div>
+            <div class="tm-axis-name">🟠 ${enCode} · ${en.name}</div>
+            <div class="tm-axis-desc">${en.desc}</div>
+          </div>
+        </div>
+        <div class="tm-axis-row">
+          <div class="tm-axis-dot" style="background:#f55b7a"></div>
+          <div>
+            <div class="tm-axis-name">🔴 ${atCode} · ${at.name}</div>
+            <div class="tm-axis-desc">${at.desc}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-2col">
+        <div class="tm-box">
+          <div class="tm-box-label">💼 추천 직업</div>
+          <div class="tm-chips">
+            ${jobs.map(j => `<span class="tm-chip-job">${j}</span>`).join('')}
+          </div>
+        </div>
+        <div class="tm-box">
+          <div class="tm-box-label">🌟 유명인</div>
+          ${famous.map(f => `<div class="tm-famous-item"><span style="color:#f5a623">⭐</span>${f}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="tm-section">
+        <div class="tm-section-title">🤝 관계 스타일</div>
+        ${['연인','친구','동료'].map(k => `
+          <div class="tm-rel-row">
+            <div class="tm-rel-type">${{연인:'💑 연인',친구:'👫 친구',동료:'💼 동료'}[k]}</div>
+            <div class="tm-rel-desc">${rel[k]}</div>
+          </div>`).join('')}
+      </div>
+
+      <div class="tm-section">
+        <div class="tm-section-title">⚡ 스트레스 반응</div>
+        <div style="font-size:.84rem;color:var(--ink2);line-height:1.6">${stress}</div>
+      </div>
+
+      <div class="tm-section">
+        <div class="tm-section-title">🌱 성장 과제</div>
+        ${growth.map(g => `<div style="font-size:.84rem;color:var(--ink2);padding:5px 0;border-bottom:1px solid var(--border)">→ ${g}</div>`).join('')}
+      </div>
+
+      <div class="tm-footer">
+        <p>이 유형은 당신과 좋은 궁합을 보이는 성격 프로파일입니다</p>
+        <button class="tm-close-btn" onclick="closeCompatModal()">닫기</button>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCompatModal() {
+  document.getElementById('typeModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// 오버레이 바깥 클릭 / ESC 닫기 — DOM 로드 후 실행
+window.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('typeModalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeCompatModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeCompatModal();
+  });
+});
+</script>
+
+<!-- 궁합 유형 팝업 모달 -->
+<div class="type-modal-overlay" id="typeModalOverlay">
+  <div class="type-modal" id="typeModalContent"></div>
+</div>
+
+</body>
+</html>
